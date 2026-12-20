@@ -4,7 +4,7 @@ A GitHub Copilot CLI extension that gives each workspace a **persistent queue ba
 
 Backlog is passive queue state. You can `/backlog add` something while the agent is working, inspect the queue with `/backlog list`, and use the sidecar window to view or edit items without injecting prompts into the active session.
 
-Backlog persists queues and items in a SQLite database at `~/.backlog/backlog.db` (zero deps — uses Node 24's built-in `node:sqlite`), so items survive restarts without storing Copilot session rows.
+Backlog requires Node.js 26 or later. It uses the built-in `node:sqlite` module to store queues and items in `~/.backlog/backlog.db`, so items survive restarts without storing Copilot session rows.
 
 Backlog queues are resolved from the current workspace directory. A queue can have one or more directory bindings, usually the local repo path. Item commands and tools use the bound queue automatically, including from sidequest or worktree paths when Git or `sd status` reports the sidequest `mainRepo` root. Remote URLs, owners, repo names, and branch names are not stored as queue identity.
 
@@ -210,7 +210,7 @@ backlog/
 │   └── backlog.mjs                CLI entry point
 ├── .github/
 │   ├── extensions/backlog/    SDK extension: db, queues, resolver, CLI, sidecar, commands, prompt, extension + viewer.html + favicon.svg + tests
-│   └── workflows/ci.yml       Cross-platform CI: node --check + tests on Node 24
+│   └── workflows/ci.yml       Cross-platform CI: node --check + tests on Node 26
 ├── scripts/
 │   └── install-extension-shim.mjs   Writes the user-scoped delegate after plugin install
 ├── skills/

@@ -1,6 +1,6 @@
 {
   "name": "backlog",
-  "version": "1.3.0",
+  "version": "1.4.0",
   "description": "Copilot CLI extension for managing workspace queue backlogs with a live sidecar viewer.",
   "type": "module",
   "private": false,
@@ -15,7 +15,7 @@
     "url": "https://github.com/supermem613/backlog.git"
   },
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=26.0.0"
   },
   "scripts": {
     "build": "npm run check",
