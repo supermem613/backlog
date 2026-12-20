@@ -13,7 +13,7 @@ jobs:
       fail-fast: false
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
-        node: ['24']
+        node: ['26']
     steps:
       - uses: actions/checkout@v4
 
